@@ -35,17 +35,23 @@ const History = () => {
 
   return (
     <div className="container mx-auto p-4 py-10 max-w-5xl">
-      <h1 className="text-3xl font-black mb-8 text-center text-gray-800 tracking-tight">ประวัติการจองทั้งหมด</h1>
+      <div className="text-center mb-10">
+        <h1 className="text-3xl md:text-4xl font-black text-gray-800 tracking-tight mb-2">ประวัติการจองทั้งหมด</h1>
+        <p className="text-gray-500">ตรวจสอบสถานะการให้บริการของคุณได้ที่นี่</p>
+      </div>
       
-      <div className="flex justify-center mb-10">
-        <form onSubmit={handleSearch} className="flex w-full max-w-md shadow-sm">
+      <div className="flex justify-center mb-12">
+        <form onSubmit={handleSearch} className="flex w-full max-w-lg shadow-xl rounded-2xl overflow-hidden border border-gray-100">
           <input 
             type="text" placeholder="ค้นหาด้วยชื่อ หรือ เบอร์โทร..." 
-            className="border p-4 rounded-l-2xl w-full focus:outline-none focus:ring-2 focus:ring-blue-500 border-r-0 transition-all bg-white"
+            className="p-4 md:p-5 w-full focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all bg-white text-lg"
             value={search}
             onChange={e => setSearch(e.target.value)}
           />
-          <button type="submit" className="bg-blue-600 text-white px-8 rounded-r-2xl font-bold hover:bg-blue-700 transition shadow-lg">ค้นหา</button>
+          <button type="submit" className="bg-blue-600 text-white px-6 md:px-10 font-bold hover:bg-blue-700 transition flex items-center justify-center">
+            <span className="hidden sm:inline">ค้นหา</span>
+            <span className="sm:hidden">🔍</span>
+          </button>
         </form>
       </div>
 

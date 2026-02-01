@@ -32,25 +32,37 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="container mx-auto p-4 max-w-md mt-10">
-      <div className="bg-white p-6 rounded-lg shadow">
-        <h2 className="text-2xl font-bold mb-6 text-center">เข้าสู่ระบบ</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input 
-            type="text" placeholder="Username" className="w-full border p-2 rounded"
-            onChange={e => setForm({...form, username: e.target.value})} 
-          />
-          <input 
-            type="password" placeholder="Password" className="w-full border p-2 rounded"
-            onChange={e => setForm({...form, password: e.target.value})} 
-          />
-          <button type="submit" className="w-full bg-blue-600 text-white p-2 rounded font-bold hover:bg-blue-700">
+    <div className="container mx-auto p-6 flex items-center justify-center min-h-[80vh]">
+      <div className="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-xl border border-gray-100 w-full max-w-md relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-2 bg-blue-600"></div>
+        <div className="text-center mb-10">
+          <h2 className="text-4xl font-black text-gray-800 mb-2">ยินดีต้อนรับ</h2>
+          <p className="text-gray-500">กรุณาเข้าสู่ระบบเพื่อใช้งาน</p>
+        </div>
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-2">
+            <label className="text-xs font-black uppercase tracking-widest text-gray-400 ml-1">Username</label>
+            <input 
+              type="text" placeholder="ระบุชื่อผู้ใช้งาน" className="w-full bg-gray-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+              onChange={e => setForm({...form, username: e.target.value})} 
+            />
+          </div>
+          <div className="space-y-2">
+            <label className="text-xs font-black uppercase tracking-widest text-gray-400 ml-1">Password</label>
+            <input 
+              type="password" placeholder="ระบุรหัสผ่าน" className="w-full bg-gray-50 border-none p-4 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+              onChange={e => setForm({...form, password: e.target.value})} 
+            />
+          </div>
+          <button type="submit" className="w-full bg-blue-600 text-white p-5 rounded-2xl font-black text-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-100 hover:shadow-blue-200 active:scale-95">
             Login
           </button>
         </form>
-        <p className="mt-4 text-center text-sm">
-          ยังไม่มีบัญชี? <Link to="/register" className="text-blue-600 hover:underline">สมัครสมาชิก</Link>
-        </p>
+        <div className="mt-10 pt-8 border-t border-gray-50 text-center">
+          <p className="text-gray-500 font-medium">
+            ยังไม่มีบัญชี? <Link to="/register" className="text-blue-600 font-black hover:underline ml-1">สมัครสมาชิกที่นี่</Link>
+          </p>
+        </div>
       </div>
     </div>
   );

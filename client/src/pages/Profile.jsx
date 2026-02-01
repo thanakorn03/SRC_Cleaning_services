@@ -47,20 +47,25 @@ const Profile = () => {
 
   return (
     <div className="container mx-auto p-4 py-10 max-w-4xl">
-      <div className="bg-white rounded-2xl shadow-sm border p-8 mb-8">
-        <div className="flex items-center space-x-6">
-          <div className="bg-blue-600 text-white w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold">
+      <div className="bg-white rounded-3xl shadow-sm border p-6 md:p-10 mb-8 overflow-hidden relative">
+        <div className="absolute top-0 right-0 w-40 h-40 bg-blue-50 rounded-full -mr-20 -mt-20"></div>
+        <div className="flex flex-col sm:flex-row items-center sm:items-start space-y-6 sm:space-y-0 sm:space-x-8 relative z-10">
+          <div className="bg-gradient-to-br from-blue-600 to-blue-400 text-white w-24 h-24 md:w-32 md:h-32 rounded-3xl flex items-center justify-center text-4xl md:text-5xl font-black shadow-xl rotate-3">
             {user.username[0].toUpperCase()}
           </div>
-          <div>
-            <h1 className="text-3xl font-bold text-gray-800">{user.fullname || user.username}</h1>
-            <p className="text-gray-500">@{user.username} • {user.role}</p>
-            <p className="text-gray-600 mt-2">📞 {user.phone || 'ไม่ระบุเบอร์โทรศัพท์'}</p>
+          <div className="text-center sm:text-left">
+            <h1 className="text-3xl md:text-4xl font-black text-gray-800 mb-1">{user.fullname || user.username}</h1>
+            <p className="text-blue-600 font-bold mb-3">@{user.username} <span className="bg-blue-100 text-blue-700 text-[10px] px-2 py-0.5 rounded-full ml-2 uppercase tracking-widest">{user.role}</span></p>
+            <div className="space-y-1">
+              <p className="text-gray-500 flex items-center justify-center sm:justify-start">
+                <span className="mr-2">📞</span> {user.phone || 'ไม่ระบุเบอร์โทรศัพท์'}
+              </p>
+            </div>
             <button 
               onClick={toggleAdmin}
-              className="mt-4 text-[10px] bg-gray-100 text-gray-400 px-2 py-1 rounded hover:bg-gray-200 transition"
+              className="mt-6 text-[10px] bg-gray-50 text-gray-400 px-4 py-2 rounded-xl border border-gray-100 hover:bg-white hover:shadow-sm transition-all"
             >
-              [Debug] Toggle Admin Role
+              🛠️ [Debug] Toggle Admin Role
             </button>
           </div>
         </div>
